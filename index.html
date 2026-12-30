@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#176b45">
+<meta name="description" content="Order fresh fruits and vegetables from Shri Sai Fresh Basket.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Shri Sai Fresh Basket</title>
+<style>
+:root{--green:#176b45;--light:#eff8f1;--ink:#173328;--muted:#63746a;--line:#dce9df}
+*{box-sizing:border-box}body{margin:0;background:#f7faf7;color:var(--ink);font-family:Arial, sans-serif}
+header{background:linear-gradient(135deg,#176b45,#26965d);color:white;padding:22px 16px 18px}
+.wrap{max-width:900px;margin:auto}header h1{margin:0;font-size:23px}header p{margin:7px 0 0;font-size:13px}
+main{padding:14px;max-width:900px;margin:auto}.notice{background:#fff5d8;border:1px solid #f1dfaa;border-radius:12px;padding:11px 13px;font-size:13px;margin-bottom:13px}
+.search{width:100%;padding:13px;border:1px solid var(--line);border-radius:12px;font-size:15px;background:white;margin-bottom:12px}
+.tabs{display:flex;gap:8px;overflow:auto;padding-bottom:10px}.tabs button{white-space:nowrap;border:1px solid var(--line);background:white;padding:9px 13px;border-radius:22px;color:var(--ink)}.tabs button.active{background:var(--green);color:white}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px}
+.card{background:white;border:1px solid var(--line);border-radius:14px;padding:11px;display:flex;flex-direction:column;gap:5px;min-height:176px}
+.pic{height:55px;display:grid;place-items:center;font-size:38px;background:var(--light);border-radius:10px}
+.name{font-weight:700;font-size:14px}.kn{font-size:12px;color:var(--muted)}.price{font-weight:700;color:var(--green);font-size:14px}
+.controls{display:flex;gap:5px;margin-top:auto}.controls input{min-width:0;width:100%;border:1px solid var(--line);border-radius:8px;padding:8px;font-size:13px}.controls button,.primary{border:0;background:var(--green);color:white;border-radius:9px;padding:9px 11px;font-weight:700}
+.unit{font-size:11px;color:var(--muted)}
+.cartbox{background:white;border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:18px}
+.cartbox h2{font-size:18px;margin:0 0 10px}.cartline{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #edf2ee;font-size:13px}
+.cartline button{border:0;background:#fbe9e7;color:#9c3125;border-radius:7px;padding:4px 8px}
+.total{font-size:18px;font-weight:800;text-align:right;margin:12px 0}
+.field{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;margin:5px 0 9px;font:inherit}
+.primary{width:100%;padding:13px;font-size:15px;margin-top:6px}
+.small{font-size:11px;color:var(--muted);line-height:1.5}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
+@media(min-width:650px){header{padding:28px}.grid{grid-template-columns:repeat(auto-fill,minmax(165px,1fr))}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>🍎🥦 SHRI SAI FRESH BASKET</h1><p>Fresh fruits • Fresh vegetables • Online ordering</p></div></header>
+<main>
+<div class="notice">🚚 Online delivery available • 🎉 Free delivery on orders above ₹200</div>
+<input id="search" class="search" placeholder="Search fruits or vegetables…" aria-label="Search products">
+<div class="tabs" id="tabs">
+<button class="active" data-cat="All">All</button><button data-cat="Vegetables">Vegetables</button><button data-cat="Leafy Greens">Leafy Greens</button><button data-cat="Fruits">Fruits</button>
+</div>
+<div class="grid" id="products"></div>
+<section class="cartbox">
+<h2>🛒 Your Cart (<span id="count">0</span>)</h2><div id="cart"><p class="small">Your selected items will appear here.</p></div>
+<div class="total">Estimated total: ₹<span id="total">0.00</span></div>
+<h2>Delivery details</h2>
+<input class="field" id="customer" placeholder="Your name">
+<input class="field" id="phone" inputmode="tel" placeholder="Your phone number">
+<textarea class="field" id="address" rows="2" placeholder="Delivery address"></textarea>
+<button class="primary" id="send">Send order on WhatsApp</button>
+<p class="small">Final amount for loose-weight items will be confirmed by the shop after weighing. Delivery charges, if any, for orders below ₹200 will be confirmed by the shop.</p>
+</section>
+</main>
+<footer>Thank you for supporting your local store ❤️<br>Fresh Produce… Happy You! 🍃</footer>
+<script>
+const products = [["Bitter Gourd", "ಹಾಗಲಕಾಯಿ", 39, "kg", "🥒"], ["Chow Chow", "ಸೀಮೆ ಬದನೆಕಾಯಿ", 39, "kg", "🥬"], ["Knol Khol", "ನವಿಲುಕೋಸು", 39, "kg", "🥬"], ["English Cucumber", "ಇಂಗ್ಲಿಷ್ ಸೌತೆಕಾಯಿ", 45, "kg", "🥒"], ["Cucumber", "ಸೌತೆಕಾಯಿ", 36, "kg", "🥒"], ["Garlic", "ಬೆಳ್ಳುಳ್ಳಿ", 169, "kg", "🧄"], ["Ginger", "ಶುಂಠಿ", 52, "kg", "🫚"], ["Green Capsicum", "ದೊಣ್ಣೆ ಮೆಣಸಿನಕಾಯಿ", 55, "kg", "🫑"], ["Little Gourd", "ತೊಂಡೆಕಾಯಿ", 39, "kg", "🥒"], ["Cabbage", "ಎಲೆಕೋಸು", 16, "pc", "🥬"], ["Broccoli", "ಬ್ರೊಕೋಲಿ", 32, "pc", "🥦"], ["Beetroot", "ಬೀಟ್ರೂಟ್", 39, "kg", "🫜"], ["Big Brinjal", "ದೊಡ್ಡ ಬದನೆಕಾಯಿ", 45, "kg", "🍆"], ["Bari Brinjal", "ಬದನೆಕಾಯಿ", 39, "kg", "🍆"], ["Long Brinjal", "ಉದ್ದ ಬದನೆಕಾಯಿ", 48, "kg", "🍆"], ["Baby Corn", "ಎಳೆಯ ಮೆಕ್ಕೆಜೋಳ", 39, "pack", "🌽"], ["Bottle Gourd", "ಸೊರೇಕಾಯಿ", 65, "kg", "🥒"], ["Potato", "ಆಲೂಗಡ್ಡೆ", 26, "kg", "🥔"], ["Onion", "ಈರುಳ್ಳಿ", 35, "kg", "🧅"], ["Natti Tomato", "ನಾಟಿ ಟೊಮೇಟೊ", 20, "kg", "🍅"], ["Foram Tomato", "ಹೈಬ್ರಿಡ್ ಟೊಮೇಟೊ", 20, "kg", "🍅"], ["Coconut", "ತೆಂಗಿನಕಾಯಿ", 35, "pc", "🥥"], ["Cauliflower", "ಹೂಕೋಸು", 25, "pc", "🥦"], ["Big Lemon", "ದೊಡ್ಡ ನಿಂಬೆಹಣ್ಣು", 6, "pc", "🍋"], ["Lemon", "ನಿಂಬೆಹಣ್ಣು", 3, "pc", "🍋"], ["Green Chilli", "ಹಸಿಮೆಣಸಿನಕಾಯಿ", 69, "kg", "🌶️"], ["Ladies Finger", "ಬೆಂಡೆಕಾಯಿ", 32, "kg", "🥬"], ["Ridge Gourd", "ಹೀರೆಕಾಯಿ", 50, "kg", "🥒"], ["Drumstick", "ನುಗ್ಗೆಕಾಯಿ", 8, "pc", "🥬"], ["Malabar Cucumber", "ಮಲಬಾರ್ ಸೌತೆಕಾಯಿ", 60, "kg", "🥒"], ["Radish", "ಮೂಲಂಗಿ", 39, "kg", "🥕"], ["Carrot", "ಗಜ್ಜರಿ", 52, "kg", "🥕"], ["Beans", "ಹುರುಳಿಕಾಯಿ", 45, "kg", "🫛"], ["Sweet Potato", "ಗೆಣಸು", 65, "kg", "🍠"], ["Peas", "ಬಟಾಣಿ", 48, "kg", "🫛"], ["Amla", "ನೆಲ್ಲಿಕಾಯಿ", 78, "kg", "🟢"], ["Avarekai", "ಅವರೆಕಾಯಿ", 50, "kg", "🫛"], ["Bajji Chilli", "ಬಜ್ಜಿ ಮೆಣಸಿನಕಾಯಿ", 50, "kg", "🌶️"], ["Banana Stem", "ಬಾಳೆದಿಂಡು", 10, "pc", "🌿"], ["Banana Flower", "ಬಾಳೆಹೂವು", 10, "pc", "🌺"], ["Pumpkin", "ಕುಂಬಳಕಾಯಿ", 26, "kg", "🎃"], ["Raw Banana", "ಬಾಳೆಕಾಯಿ", 12, "pc", "🍌"], ["Leafy Greens", "ಸೊಪ್ಪು", 5, "bundle", "🥬"], ["Dill", "ಸಬ್ಬಸಿಗೆ ಸೊಪ್ಪು", 5, "bundle", "🌿"], ["Methi", "ಮೆಂತ್ಯ ಸೊಪ್ಪು", 5, "bundle", "🌿"], ["Palak", "ಪಾಲಕ್ ಸೊಪ್ಪು", 5, "bundle", "🥬"], ["Coriander", "ಕೊತ್ತಂಬರಿ ಸೊಪ್ಪು", 5, "bundle", "🌿"], ["Mint", "ಪುದೀನ ಸೊಪ್ಪು", 5, "bundle", "🌱"], ["Spring Onion", "ಈರುಳ್ಳಿ ಸೊಪ್ಪು", 5, "bundle", "🌱"], ["Kashmir Apple", "ಕಾಶ್ಮೀರಿ ಸೇಬು", 99, "kg", "🍎"], ["Pink Lady Apple", "ಪಿಂಕ್ ಲೇಡಿ ಸೇಬು", 219, "kg", "🍎"], ["Turkey Apple", "ಟರ್ಕಿ ಸೇಬು", 229, "kg", "🍎"], ["Pomegranate", "ದಾಳಿಂಬೆ", 115, "kg", "🍎"], ["Big Guava", "ದೊಡ್ಡ ಸೀಬೆಹಣ್ಣು", 85, "kg", "🍐"], ["Muskmelon", "ಸಿಹಿ ಕರಬೂಜ", 39, "kg", "🍈"], ["Indian Orange", "ಕಿತ್ತಳೆಹಣ್ಣು", 69, "kg", "🍊"], ["Mandarin Orange", "ಮಂದಾರಿನ್ ಕಿತ್ತಳೆ", 85, "kg", "🍊"], ["Mosambi", "ಮೂಸಂಬಿ", 79, "kg", "🍋"], ["Grapes", "ದ್ರಾಕ್ಷಿ", 120, "kg", "🍇"], ["Yelakki Banana", "ಏಲಕ್ಕಿ ಬಾಳೆಹಣ್ಣು", 119, "kg", "🍌"], ["Robusta Banana", "ಪಚ್ಚ ಬಾಳೆಹಣ್ಣು", 40, "kg", "🍌"], ["Watermelon", "ಕಲ್ಲಂಗಡಿ", 16, "kg", "🍉"]];
+const cart = new Map();
+let category = "All";
+const money = n => Number(n).toFixed(2);
+const categoryOf = p => p[3]==="bundle" ? "Leafy Greens" : (p[0].includes("Apple")||["Pomegranate","Big Guava","Muskmelon","Indian Orange","Mandarin Orange","Mosambi","Grapes","Yelakki Banana","Robusta Banana","Watermelon"].includes(p[0]) ? "Fruits" : "Vegetables");
+function renderProducts(){
+ const q=document.getElementById("search").value.toLowerCase();
+ const list=products.filter(p=>(category==="All"||categoryOf(p)===category)&&(`${p[0]} ${p[1]}`).toLowerCase().includes(q));
+ document.getElementById("products").innerHTML=list.map((p,i)=>{
+  const idx=products.indexOf(p), type=p[3], hint=type==="kg"?"Enter grams (e.g. 350)":type==="pc"?"Number of pieces":type==="pack"?"Number of packs":"Number of bundles";
+  return `<article class="card"><div class="pic">${p[4]}</div><div class="name">${p[0]}</div><div class="kn">${p[1]}</div><div class="price">₹${p[2]}/${type==="kg"?"kg":type==="pc"?"pc":type==="pack"?"pack":"bundle"}</div><div class="unit">${hint}</div><div class="controls"><input id="qty-${idx}" type="number" min="1" step="any" placeholder="${type==="kg"?"grams":"qty"}"><button onclick="add(${idx})">Add</button></div></article>`;
+ }).join("");
+}
+function add(i){
+ const p=products[i], input=document.getElementById("qty-"+i), qty=Number(input.value);
+ if(!Number.isFinite(qty)||qty<=0){input.focus();return}
+ const key=i, amount=p[3]==="kg"?qty/1000:qty, label=p[3]==="kg"?`${qty} g`:p[3]==="pc"?`${qty} pc`:p[3]==="pack"?`${qty} pack`:`${qty} bundle`;
+ cart.set(key,{p,qty,amount,label,price:amount*p[2]}); renderCart(); input.value="";
+}
+function renderCart(){
+ let total=0,count=0;const el=document.getElementById("cart");
+ if(!cart.size){el.innerHTML='<p class="small">Your selected items will appear here.</p>'}
+ else el.innerHTML=[...cart.entries()].map(([i,x])=>{total+=x.price;count+=1;return `<div class="cartline"><span><b>${x.p[0]}</b><br>${x.p[1]} · ${x.label} · ₹${money(x.price)}</span><button onclick="removeItem(${i})">Remove</button></div>`}).join("");
+ document.getElementById("total").textContent=money(total);document.getElementById("count").textContent=count;
+}
+function removeItem(i){cart.delete(i);renderCart()}
+document.getElementById("search").addEventListener("input",renderProducts);
+document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>{category=b.dataset.cat;document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("active",x===b));renderProducts()}));
+document.getElementById("send").addEventListener("click",()=>{
+ if(!cart.size){alert("Please add at least one item to your cart.");return}
+ const name=document.getElementById("customer").value.trim(),phone=document.getElementById("phone").value.trim(),address=document.getElementById("address").value.trim();
+ if(!name||!phone||!address){alert("Please enter your name, phone number and delivery address.");return}
+ const lines=[...cart.values()].map(x=>`• ${x.p[0]} (${x.p[1]}): ${x.label} — ₹${money(x.price)}`);
+ const total=[...cart.values()].reduce((s,x)=>s+x.price,0);
+ const msg=`SHRI SAI FRESH BASKET - NEW ORDER%0A%0ACustomer: ${encodeURIComponent(name)}%0APhone: ${encodeURIComponent(phone)}%0AAddress: ${encodeURIComponent(address)}%0A%0A${encodeURIComponent(lines.join("\n"))}%0A%0AEstimated total: ₹${money(total)}%0A%0APlease confirm final weight and amount.`;
+ const shopNumber="ADD_YOUR_WHATSAPP_NUMBER";
+ if(shopNumber.startsWith("ADD_")){alert("The app catalogue is ready for testing. Before real orders, the shop WhatsApp number must be added to the app settings.");return}
+ window.open(`https://wa.me/${shopNumber}?text=${msg}`,"_blank");
+});
+renderProducts();
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+</script>
+</body></html>
